@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0}
+  body{background:var(--off-white);font-family:var(--font-body);padding:26px}
+  .card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:24px;max-width:340px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+  .tile{width:46px;height:46px;border-radius:12px;background:#FDEEE4;display:flex;align-items:center;justify-content:center;color:var(--brand-orange)}
+  .tile .ico{width:24px;height:24px;stroke-width:2}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--r-pill);font-size:12px;font-weight:600;background:#E9F7EF;color:#137A41;white-space:nowrap}
+  .dot{width:6px;height:6px;border-radius:50%;background:#1E9E5A}
+  .num{font-family:var(--font-mono);font-size:12px;color:var(--slate-400);margin-bottom:4px}
+  .ttl{font-family:var(--font-body);font-weight:700;font-size:21px;color:var(--ink);margin:0 0 6px}
+  .desc{font-size:14.5px;line-height:1.55;color:var(--slate-500);margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:11.5px;font-weight:500;color:var(--slate-700);background:var(--off-white);border:1px solid var(--slate-200);padding:4px 10px;border-radius:var(--r-pill);white-space:nowrap}
+</style></head>
+<body>
+  <div class="card">
+    <div class="top"><div class="tile"><i data-lucide="phone-call" class="ico"></i></div><span class="badge"><span class="dot"></span>Available now</span></div>
+    <div class="num">01 · Voice AI Agent</div>
+    <h3 class="ttl">AI Receptionist</h3>
+    <p class="desc">Answers every inbound call, understands intent, and manages your calendar — 24/7, multilingual.</p>
+    <div class="chips"><span class="chip">Voice AI</span><span class="chip">24/7 Uptime</span><span class="chip">Calendar Sync</span><span class="chip">Multilingual</span></div>
+  </div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+</body></html>

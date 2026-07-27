@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0}
+  body{background:var(--white);font-family:var(--font-body);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:7px}
+  .field{width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--slate-300);border-radius:var(--r-md);padding:12px 14px}
+  .field::placeholder{color:var(--slate-400)}
+  .field.focus{border-color:var(--brand-orange);box-shadow:0 0 0 3px rgba(244,80,10,.15);outline:none}
+  .hint{font-size:12px;color:var(--slate-400);margin-top:6px}
+</style></head>
+<body>
+  <div><label>Business name</label><input class="field" placeholder="e.g. Klinik Sentosa"></div>
+  <div><label>Work email</label><input class="field focus" value="ops@sentosa.my"></div>
+  <div style="grid-column:1/-1"><label>What do you want to automate?</label><textarea class="field" rows="2" placeholder="Inbound calls, appointment booking, follow-ups…"></textarea><div class="hint">No commitment — we'll map it on a discovery call.</div></div>
+</body></html>

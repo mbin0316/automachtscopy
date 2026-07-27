@@ -1,0 +1,207 @@
+/* ============================================================
+   AUTOMACH — Colors & Type Foundation
+   AI automation for businesses · Malaysia / Singapore
+   ============================================================
+   Fonts loaded from Google Fonts CDN (see @import below).
+   FLAG: No vendored .ttf files were provided. Barlow & Barlow
+   Condensed are pulled from Google Fonts. If you have licensed
+   font files, drop them in /fonts and swap the @import for
+   @font-face declarations.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700;800;900&display=swap');
+
+:root {
+  /* ---------- Brand ---------- */
+  --brand-orange:       #F4500A;  /* primary accent, CTAs */
+  --brand-orange-dark:  #C93D00;  /* hover / pressed */
+  --brand-amber:        #FB8B1E;  /* gradient top, highlights */
+  --brand-gradient:     linear-gradient(150deg, #FB8B1E 0%, #F4500A 55%, #E5430A 100%);
+  --brand-gradient-soft:linear-gradient(150deg, #FFB35C 0%, #F4500A 100%);
+
+  /* ---------- Ink / neutrals ---------- */
+  --ink:        #111111;  /* dark sections, headings on light */
+  --ink-soft:   #1A1A1A;
+  --slate-900:  #181818;
+  --slate-700:  #3A3A3A;
+  --slate-500:  #6B6B68;  /* secondary text */
+  --slate-400:  #8E8E8A;  /* muted text, captions */
+  --slate-300:  #C9C7C1;  /* hairline borders on light */
+  --slate-200:  #E4E2DC;  /* subtle dividers */
+  --off-white:  #F5F4F1;  /* light section background */
+  --paper:      #FBFAF8;  /* card surface on off-white */
+  --white:      #FFFFFF;
+
+  /* ---------- On-dark neutrals ---------- */
+  --on-dark-1:  #FFFFFF;          /* headings on dark */
+  --on-dark-2:  rgba(255,255,255,.72);  /* body on dark */
+  --on-dark-3:  rgba(255,255,255,.48);  /* muted on dark */
+  --on-dark-line: rgba(255,255,255,.12); /* hairline on dark */
+  --on-dark-surface: #1C1C1C;     /* card on dark */
+
+  /* ---------- Semantic ---------- */
+  --fg-1: var(--ink);
+  --fg-2: var(--slate-500);
+  --fg-3: var(--slate-400);
+  --bg-1: var(--white);
+  --bg-2: var(--off-white);
+  --bg-dark: var(--ink);
+  --accent: var(--brand-orange);
+  --accent-press: var(--brand-orange-dark);
+  --line: var(--slate-200);
+  --success: #1E9E5A;
+  --info:    #2563EB;
+
+  /* ---------- Product dashboard accents ---------- */
+  /* The admin dashboard pairs brand orange with an emerald "live / data" green. */
+  --emerald:      #00A882;  /* live status, primary data series, active tabs */
+  --emerald-deep: #07857A;
+  --emerald-soft: #E5F6F2;  /* mint tint: pills, active tab, selected rows */
+  --data-blue:    #60A5FA;  /* secondary data series */
+  --data-purple:  #8B7BF0;
+  --tile-green:   #D2ECE9;
+  --tile-purple:  #D0C4FA;
+  --tile-amber:   #F9D169;
+  --tile-red:     #F5E4E7;
+  --tile-orange:  #F6C5A5;
+  --dash-bg:      #F3F6F9;  /* dashboard canvas */
+  --dash-sidebar: #0C1219;  /* dashboard sidebar */
+  --dash-ink:     #0F161E;
+
+  /* status / badge tints */
+  --tint-available: #E9F7EF;
+  --tint-available-fg: #137A41;
+  --tint-soon: #FDEEE4;
+  --tint-soon-fg: #C93D00;
+
+  /* ---------- Type families ---------- */
+  --font-display: 'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body:    'Barlow', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---------- Type scale (clamped for fluid display) ---------- */
+  --fs-display: clamp(56px, 8vw, 112px);
+  --fs-h1:      clamp(40px, 5.5vw, 76px);
+  --fs-h2:      clamp(30px, 3.6vw, 48px);
+  --fs-h3:      28px;
+  --fs-h4:      21px;
+  --fs-lead:    20px;
+  --fs-body:    17px;
+  --fs-small:   15px;
+  --fs-eyebrow: 13px;
+
+  /* ---------- Radii ---------- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* ---------- Spacing scale (8pt-ish) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 2px rgba(17,17,17,.06), 0 1px 3px rgba(17,17,17,.05);
+  --shadow-md: 0 4px 14px rgba(17,17,17,.08), 0 2px 4px rgba(17,17,17,.04);
+  --shadow-lg: 0 18px 50px rgba(17,17,17,.12), 0 4px 12px rgba(17,17,17,.06);
+  --shadow-orange: 0 10px 30px rgba(244,80,10,.30);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+  --ease-inout: cubic-bezier(.65,.05,.36,1);
+  --dur-fast: .16s;
+  --dur: .28s;
+  --dur-slow: .5s;
+}
+
+/* ============================================================
+   Base element styles (semantic)
+   ============================================================ */
+.am-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display);
+  line-height: .92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+h1, .am-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h1);
+  line-height: .98;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+h2, .am-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+h3, .am-h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.18;
+  color: var(--ink);
+}
+h4, .am-h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.am-lead {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--slate-500);
+}
+p, .am-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  color: var(--slate-700);
+}
+.am-small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--slate-500);
+}
+.am-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+.am-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.am-accent { color: var(--brand-orange); }
+.am-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
