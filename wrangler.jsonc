@@ -7,6 +7,10 @@
   "workers_dev": true,
   "preview_urls": false,
 
+  // The apex domain is served by this Worker. www.foundryops.my keeps its
+  // proxied CNAME and is redirected to the apex by a zone Redirect Rule.
+  "routes": [{ "pattern": "foundryops.my", "custom_domain": true }],
+
   // The Vite build output. Everything not listed in run_worker_first is served
   // straight from Cloudflare's edge without running the Worker.
   "assets": {

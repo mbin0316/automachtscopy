@@ -14,6 +14,16 @@ Cloudflare account that hosts the `foundryops.my` zone. Configuration is in
 Security headers for static files are in `public/_headers`; the Worker adds the
 same set from `worker/securityHeaders.ts`.
 
+## Domain
+
+- `foundryops.my` is attached to the Worker as a custom domain (`routes` in
+  `wrangler.jsonc`); Cloudflare manages its DNS record.
+- `www.foundryops.my` keeps a proxied CNAME to the apex. A zone Redirect Rule
+  ("Redirect www to foundryops.my") sends `https://www.foundryops.my/*` to
+  `https://foundryops.my/${1}` with a 301 and the query string kept.
+- SSL/TLS → Edge Certificates → Always Use HTTPS is on, so `http://` requests are
+  upgraded before the redirect rule runs.
+
 ## Commands
 
 ```powershell
