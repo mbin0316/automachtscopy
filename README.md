@@ -1,5 +1,7 @@
 # Automach — AI Automation for Businesses
 
+> The current website has been rebranded to **FoundryOps**. Its Sanity-powered Blog and weekly publishing instructions are documented in [docs/BLOG.md](docs/BLOG.md). The historical Automach description below has not yet been fully updated.
+
 > Marketing landing site for **Automach**, a Malaysian AI automation company that designs and deploys autonomous AI agents to handle the repetitive, time-consuming work inside small and medium businesses — so teams focus on work only humans can do.
 
 **Currently serving:** 🇲🇾 Malaysia · 🇸🇬 Singapore
@@ -106,7 +108,9 @@ A single-page-app marketing site with three routes:
 | Area | Technology |
 |------|-----------|
 | Framework | React 19 + TypeScript |
-| Build tooling | Create React App (`react-scripts`) + [CRACO](https://craco.js.org/) (for `@/` path alias) |
+| Backend | Express 5 + TypeScript |
+| Email delivery | Nodemailer over authenticated SMTP |
+| Build tooling | Vite 8 + React plugin |
 | Routing | React Router v7 |
 | Animation | Framer Motion + Vanta.js (WebGL) |
 | Styling | Tailwind CSS v3 + custom CSS design tokens + Bootstrap 5 |
@@ -144,7 +148,7 @@ automach-ts/
 │   │   ├── tailwind.css     # Tailwind directives + shadcn design tokens
 │   │   └── global.css       # Brand tokens, typography, buttons, a11y
 │   └── App.tsx              # Router + layout shell
-├── craco.config.js         # `@/` path alias
+├── vite.config.mts         # React build, path alias, API proxy, and bundle splitting
 ├── tailwind.config.js      # Tailwind theme (brand-mapped)
 └── tsconfig.json
 ```
@@ -157,7 +161,7 @@ automach-ts/
 # Install dependencies
 npm install
 
-# Start the dev server (http://localhost:3000)
+# Start the website and contact API together (ports 3000 and 3001)
 npm start
 
 # Production build
@@ -165,9 +169,37 @@ npm run build
 
 # Run tests
 npm test
+
+# Run the contact API tests
+npm run test:api
 ```
 
-> The project uses CRACO, so the npm scripts call `craco` instead of `react-scripts`. Tailwind is enabled through Create React App's native Tailwind support (auto-detected via `tailwind.config.js`).
+> Vite serves the React application on port `3000` and proxies `/api` requests to Express on port `3001`. Tailwind is processed through `postcss.config.cjs`.
+
+### Contact form email delivery
+
+The contact form sends JSON to the TypeScript/Express endpoint at `POST /api/contact`. Locally, `API_PORT=3001` keeps Express separate from Vite on port `3000`, and the frontend proxies the request. In production, the backend is compiled to `dist/server`, where Express serves both the API and the compiled React application.
+
+1. Copy `.env.example` to `.env` for local development.
+2. Add the same SMTP variables to the environment configuration of your production server.
+3. Use an SMTP token or app-specific credential, never a mailbox password.
+4. Run `npm start`, submit the form, and confirm the message arrives at `foundryops@protonmail.com`.
+
+For the configured Gmail delivery, use `smtp.gmail.com`, port `587`, `SMTP_SECURE=false`, `talkinghead001@gmail.com` as `SMTP_USER`, and a Google App Password as `SMTP_PASS`. `MAIL_FROM` must use the same Gmail address.
+
+Production security is enforced by Express:
+
+- Helmet applies Content Security Policy, HSTS, clickjacking, MIME-sniffing, and referrer-policy headers.
+- HTTP requests are rejected in production. Safe page requests redirect only when `PUBLIC_ORIGIN` is configured with the canonical HTTPS URL.
+- The contact endpoint permits five submissions per IP every ten minutes by default and returns `429` when exceeded. Configure this with `CONTACT_RATE_LIMIT_MAX` and `CONTACT_RATE_LIMIT_WINDOW_MS`.
+- Set `TRUST_PROXY` to the exact number of trusted reverse proxies between the public internet and Express so HTTPS and client-IP detection remain reliable.
+
+For a production-style local run, build and serve the whole application through Express:
+
+```bash
+npm run build
+npm run serve
+```
 
 ---
 

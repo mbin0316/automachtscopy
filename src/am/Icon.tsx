@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowRight, ArrowUpRight, ArrowLeft, ChevronRight, ChevronLeft,
+  ArrowRight, ArrowUpRight, ArrowLeft, ChevronRight, ChevronLeft, Share2, Link2,
   PhoneIncoming, Brain, CalendarCheck, MessageCircle,
   PhoneCall, MessagesSquare, Contact, FileText, Workflow, WandSparkles,
   ScanSearch, Bot, TrendingUp,
@@ -8,15 +8,16 @@ import {
   ShieldCheck, Radio, Users, LineChart,
   Building2, User, LogOut, Search, Bell,
   BarChart3, Phone, Calendar,
-  PhoneMissed, Activity, Clock, Mic, Lock,
+  PhoneMissed, Activity, Clock, Mic, Lock, LockKeyhole,
   Server, Scale, HeartHandshake,
   Code2, PanelsTopLeft, Smartphone, CloudCog, Database,
   Gauge, UsersRound, Compass, Layers3, Rocket, Wrench,
-  Network, CheckCircle2, Braces, Boxes,
+  Network, CheckCircle2, CircleCheckBig, ChartNoAxesCombined, Braces, Boxes,
   type LucideIcon,
 } from 'lucide-react';
 
 const MAP: Record<string, LucideIcon> = {
+  share: Share2, link: Link2,
   'arrow-right': ArrowRight, 'arrow-up-right': ArrowUpRight, 'arrow-left': ArrowLeft,
   'chevron-right': ChevronRight, 'chevron-left': ChevronLeft,
   'phone-incoming': PhoneIncoming, brain: Brain, 'calendar-check': CalendarCheck,
@@ -28,6 +29,8 @@ const MAP: Record<string, LucideIcon> = {
   'building-2': Building2, user: User, 'log-out': LogOut, search: Search, bell: Bell,
   'bar-chart-3': BarChart3, phone: Phone, calendar: Calendar,
   'phone-missed': PhoneMissed, activity: Activity, clock: Clock, mic: Mic, lock: Lock,
+  'lock-keyhole': LockKeyhole, 'circle-check-big': CircleCheckBig,
+  'chart-no-axes-combined': ChartNoAxesCombined,
   server: Server, scale: Scale, 'heart-handshake': HeartHandshake,
   'code-2': Code2, 'panels-top-left': PanelsTopLeft, smartphone: Smartphone,
   'cloud-cog': CloudCog, database: Database, gauge: Gauge,
