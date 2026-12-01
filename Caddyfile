@@ -1,0 +1,30 @@
+{
+	email foundryops@protonmail.com
+	admin off
+}
+
+www.foundryops.my {
+	redir https://foundryops.my{uri} permanent
+}
+
+foundryops.my {
+	encode zstd gzip
+
+	@versionedAssets path /assets/*
+	header @versionedAssets Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy app:3001 {
+		health_uri /api/health
+		health_interval 30s
+		health_timeout 5s
+
+		health_headers {
+			X-Forwarded-Proto https
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Icon } from './Icon';
 import { Button } from './primitives';
 import { Brand } from './Brand';
@@ -8,6 +8,8 @@ const LINKS: [string, string][] = [
   ['/', 'Home'],
   ['/services', 'Services'],
   ['/approach', 'Approach'],
+  ['/works', 'Our Works'],
+  ['/blog', 'Blog'],
   ['/contact', 'Contact'],
 ];
 
@@ -24,33 +26,51 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
 
-  const solid = scrolled || open || pathname === '/contact';
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [open]);
+
+  const lightPage = pathname === '/contact' || pathname === '/blog' || pathname.startsWith('/blog/');
+  const solid = scrolled || open || lightPage;
   const go = (to: string) => { navigate(to); setOpen(false); };
+  const isActive = (to: string) => pathname === to || (to !== '/' && pathname.startsWith(`${to}/`));
 
   return (
-    <header className={`am-nav ${solid ? 'is-scrolled' : ''}`}>
+    <header className={`am-nav ${pathname === '/' ? 'on-home' : ''} ${solid ? 'is-scrolled' : ''}`}>
       <div className="am-nav__inner">
         <Link className="am-nav__brand" to="/" aria-label="FoundryOps home">
           <Brand inverse={!solid} />
         </Link>
         <nav className="am-nav__links" aria-label="Primary navigation">
           {LINKS.map(([to, label]) => (
-            <button key={to} className={`am-nav__link ${pathname === to ? 'is-active' : ''}`} onClick={() => go(to)}>{label}</button>
+            <button key={to} className={`am-nav__link ${isActive(to) ? 'is-active' : ''}`} aria-current={isActive(to) ? 'page' : undefined} onClick={() => go(to)}>{label}</button>
           ))}
         </nav>
-        <div className="am-nav__cta"><Button variant="primary" iconEnd="arrow-right" to="/contact">Start a project</Button></div>
-        <button className="am-nav__burger" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+        <div className="am-nav__cta"><Button variant="primary" iconEnd="arrow-up-right" to="/contact">Get in touch</Button></div>
+        <button className="am-nav__burger" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">
           <Icon name={open ? 'x' : 'menu'} size={24} stroke={2.2} />
         </button>
       </div>
       {open && (
-        <div className="am-nav__mobile">
+        <nav id="mobile-navigation" className="am-nav__mobile" aria-label="Mobile navigation">
           {LINKS.map(([to, label]) => (
-            <button key={to} className={`am-nav__mlink ${pathname === to ? 'is-active' : ''}`} onClick={() => go(to)}>{label}</button>
+            <button key={to} className={`am-nav__mlink ${isActive(to) ? 'is-active' : ''}`} aria-current={isActive(to) ? 'page' : undefined} onClick={() => go(to)}>{label}</button>
           ))}
-          <Button variant="primary" iconEnd="arrow-right" to="/contact">Start a project</Button>
-        </div>
+          <Button variant="primary" iconEnd="arrow-up-right" to="/contact">Get in touch</Button>
+        </nav>
       )}
     </header>
   );

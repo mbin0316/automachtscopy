@@ -1,3 +1,0 @@
-# SPA fallback — let React Router handle client-side routes.
-# Netlify processes form POSTs before this rule, so the contact form still works.
-/*    /index.html   200

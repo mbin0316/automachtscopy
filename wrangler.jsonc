@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "foundryops",
+  "account_id": "f99d139ae755a41b170d424a7bbb420b",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // The apex domain is served by this Worker. www.foundryops.my keeps its
+  // proxied CNAME and is redirected to the apex by a zone Redirect Rule.
+  "routes": [{ "pattern": "foundryops.my", "custom_domain": true }],
+
+  // The Vite build output. Everything not listed in run_worker_first is served
+  // straight from Cloudflare's edge without running the Worker.
+  "assets": {
+    "directory": "./build",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/api", "/blog", "/blog/*", "/sitemap.xml"]
+  },
+
+  // Public, non-secret settings. The Sanity dataset is public and needs no token.
+  "vars": {
+    "SANITY_PROJECT_ID": "zo7edh7i",
+    "SANITY_DATASET": "production",
+    "PUBLIC_ORIGIN": "https://foundryops.my",
+    "ALLOWED_ORIGINS": "https://foundryops.my,https://www.foundryops.my",
+    "MAIL_FROM": "website@foundryops.my",
+    "CONTACT_TO": "foundryops@protonmail.com"
+  },
+
+  // Contact form delivery through Cloudflare Email Routing. The destination must be
+  // a verified address under Email Routing > Destination addresses.
+  "send_email": [
+    { "name": "CONTACT_EMAIL", "destination_address": "foundryops@protonmail.com" }
+  ],
+
+  // Contact form abuse limit, keyed by visitor IP.
+  "ratelimits": [
+    { "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+  ],
+
+  "observability": { "enabled": true }
+}
