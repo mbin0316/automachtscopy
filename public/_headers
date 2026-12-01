@@ -1,6 +1,6 @@
 # Applied by Cloudflare Workers static assets. Keep in sync with worker/securityHeaders.ts.
 /*
-  Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' data: https://fonts.gstatic.com;form-action 'self';frame-ancestors 'self';img-src 'self' data: https://cdn.sanity.io;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self';base-uri 'self';connect-src 'self' https://cloudflareinsights.com;font-src 'self' data: https://fonts.gstatic.com;form-action 'self';frame-ancestors 'self';img-src 'self' data: https://cdn.sanity.io;object-src 'none';script-src 'self' https://static.cloudflareinsights.com;script-src-attr 'none';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;upgrade-insecure-requests
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Origin-Agent-Cluster: ?1
