@@ -5,7 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['build/**', 'dist/**', 'node_modules/**'] },
+  { ignores: ['build/**', 'dist/**', 'node_modules/**', '.wrangler/**'] },
   {
     files: ['src/**/*.{ts,tsx}'],
     extends: [
@@ -27,7 +27,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['server/**/*.ts', 'shared/**/*.ts', 'vite.config.mts'],
+    files: ['server/**/*.ts', 'shared/**/*.ts', 'worker/**/*.ts', 'vite.config.mts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2022,
